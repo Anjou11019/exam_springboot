@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--实现接口方法 SQL 语句-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AdminMapper">
+    <!--    selectAll 方法,模糊查询-->
+    <select id="selectAll" resultType="com.example.entity.Admin">
+        select * from `admin`
+        <where>
+            <if test="username!= null and username!= ''">
+                username like concat('%', #{username}, '%')
+            </if>
+            <if test="name!= null and name!= ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="ids != null and ids != ''">
+                and id in
+                 <foreach collection="idsArr" open="(" close=")" separator="," item="id">
+                     #{id}
+                 </foreach>
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert">
+        insert into `admin` (username,password,name,phone,email,role)
+        values(#{username},#{password},#{name},#{phone},#{email},#{role})
+    </insert>
+
+    <update id="updateByid">
+        update `admin` set username=#{username},password=#{password},name=#{name},phone=#{phone},email=#{email},role=#{role},
+        where id = #{id}
+    </update>
+</mapper>
+
